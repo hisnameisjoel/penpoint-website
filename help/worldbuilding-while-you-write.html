@@ -35,10 +35,13 @@
        These rules are the seam between them, and they follow the site's spacing
        variables rather than inventing a second scale. */
     .help-article { padding: var(--space-10) 0 var(--space-16); }
-    /* Sidebar + article. The reading measure stays 760px; the sidebar sits beside it
-       rather than eating into it. */
+    /* Sidebar + article. The article column is 1040px so a floated demo (up to ~730px wide)
+       still leaves a readable strip of text beside it. Plain text keeps the 760px reading
+       measure (see the cap below the .help-body rule); only figures and the text wrapped
+       around them use the extra room. The sidebar sits beside the column rather than
+       eating into it. */
     .help-layout {
-      display: grid; grid-template-columns: 240px minmax(0, 760px);
+      display: grid; grid-template-columns: 240px minmax(0, 1040px);
       gap: clamp(28px, 5vw, 64px); justify-content: center;
       padding: 0 clamp(20px, 5vw, 52px);
     }
@@ -120,6 +123,10 @@
       .help-side { display: none; }
     }
     .help-body { color: rgb(var(--foreground)); }
+    /* Reading measure. A text-only article would run about 130 characters a line at 1040px, so
+       prose, lists and tip boxes stop at 760px. Text beside a floated figure is not held to the
+       cap in practice: it fills whatever the figure leaves, up to 760px. */
+    .help-body article > :is(p, h1, h2, h3, ul, ol, div[class*="border-l-4"]) { max-width: 760px; }
     .help-body :is(h1, h2, h3) { text-wrap: balance; }
     .help-body p, .help-body li { text-wrap: pretty; }
     /* Strong is font-body-bold in the app, a class the website's typography.css
